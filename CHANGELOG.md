@@ -5,6 +5,8 @@ versioning.
 
 ## Unreleased
 
+## 2.0.5 - 2026-12-02
+
 ### Fixed
 
 - `qr.Encode` panicked instead of returning an error when `Options.Version`
@@ -39,6 +41,14 @@ after its public tag and module artifacts are available.
   preserving valid sequence identities instead of accepting integer aliases.
 - Return classified Code 93 expanded-capacity errors with their writer causes
   and no symbol instead of reporting success for an empty result.
+
+### Documentation
+
+- Clarify encoder control/ownership limits, actual rendering allocation order,
+  image admission versus hard resource bounds, and decode metadata/privacy.
+- Reconcile BARCODE-DEC-005, BARCODE-DEC-006, BARCODE-DEC-012 and
+  BARCODE-DEC-014 with those source contracts while preserving standards pins
+  and historical decision digests.
 
 ### Source accountability
 
@@ -78,7 +88,7 @@ writer-error repair is outside that frozen history range.
 - Preallocate Code 128 bar storage by its actual run count, avoiding repeated
   buffer growth and quiet-zone memory amplification without changing symbols.
 
-## Unreleased
+## 2.0.0 - 2026-09-30
 
 ### Fixed
 
@@ -142,11 +152,6 @@ writer-error repair is outside that frozen history range.
 
 ### Documentation
 
-- Clarify encoder control/ownership limits, actual rendering allocation order,
-  image admission versus hard resource bounds, and decode metadata/privacy.
-- Reconcile BARCODE-DEC-005, BARCODE-DEC-006, BARCODE-DEC-012 and
-  BARCODE-DEC-014 with those source contracts while preserving standards pins
-  and historical decision digests.
 - Add the canonical installation command, executable quick start, package map,
   stable-v1 and platform status, ownership and concurrency contracts, benchmark
   guidance, troubleshooting, and actionable support and security routes.
