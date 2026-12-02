@@ -195,17 +195,16 @@ func TestCapabilityMetadataIdentifiesExactGoverningEditions(t *testing.T) {
 }
 
 func TestCapabilitiesReflectSoftwareScope(t *testing.T) {
-	incomplete := map[barcode.Format]bool{
-		barcode.DataMatrix: true,
-		barcode.PDF417:     true,
+	incomplete := func(format barcode.Format) bool {
+		return format == barcode.DataMatrix || format == barcode.PDF417
 	}
 
 	for _, format := range barcode.Formats() {
 		capability, _ := barcode.CapabilityFor(format)
-		if capability.Advertised == incomplete[format] {
+		if capability.Advertised == incomplete(format) {
 			t.Fatalf("CapabilityFor(%q).Advertised = %t", format, capability.Advertised)
 		}
-		if incomplete[format] && len(capability.Limitations) == 0 {
+		if incomplete(format) && len(capability.Limitations) == 0 {
 			t.Fatalf("%q has no explicit limitations", format)
 		}
 		for _, limitation := range capability.Limitations {

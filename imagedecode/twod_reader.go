@@ -296,13 +296,16 @@ func unrandomize255(value byte, position int) byte {
 func (reader twoDReader) Reset() { reader.reader.Reset() }
 
 func copyTwoDMetadata(target *gozxing.Result, source *zxinggo.Result) {
-	for sourceKey, targetKey := range map[zxinggo.ResultMetadataKey]gozxing.ResultMetadataType{
-		zxinggo.MetadataByteSegments:             gozxing.ResultMetadataType_BYTE_SEGMENTS,
-		zxinggo.MetadataStructuredAppendSequence: gozxing.ResultMetadataType_STRUCTURED_APPEND_SEQUENCE,
-		zxinggo.MetadataStructuredAppendParity:   gozxing.ResultMetadataType_STRUCTURED_APPEND_PARITY,
+	for _, key := range []struct {
+		source zxinggo.ResultMetadataKey
+		target gozxing.ResultMetadataType
+	}{
+		{zxinggo.MetadataByteSegments, gozxing.ResultMetadataType_BYTE_SEGMENTS},
+		{zxinggo.MetadataStructuredAppendSequence, gozxing.ResultMetadataType_STRUCTURED_APPEND_SEQUENCE},
+		{zxinggo.MetadataStructuredAppendParity, gozxing.ResultMetadataType_STRUCTURED_APPEND_PARITY},
 	} {
-		if value, ok := source.Metadata[sourceKey]; ok {
-			target.PutMetadata(targetKey, value)
+		if value, ok := source.Metadata[key.source]; ok {
+			target.PutMetadata(key.target, value)
 		}
 	}
 	if value, ok := source.Metadata[zxinggo.MetadataErrorCorrectionLevel]; ok {

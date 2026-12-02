@@ -377,7 +377,7 @@ func encodeNumeric(msg string, startpos, count int, sb *strings.Builder) {
 
 		// Reverse and append
 		for offset := range len(tmpRunes) {
-			sb.WriteRune(tmpRunes[len(tmpRunes)-1-offset])
+			sb.WriteRune(tmpRunes[len(tmpRunes)-1-offset]) //nolint:nilaway // the loop ranges over len(tmpRunes), so a nil slice is never indexed.
 		}
 	}
 }

@@ -120,7 +120,7 @@ func Encode(payload []byte, options Options) (Symbol, error) {
 	if err != nil {
 		return Symbol{}, fmt.Errorf("%w: %w", ErrInvalidInput, err)
 	}
-	width := code.Matrix.Width() + 2*quietZone
+	width := code.Matrix.Width() + 2*quietZone //nolint:nilaway // code comes from the same EncodeWithControls call as the nil err checked above, and that call returns a code whenever err is nil.
 	modules := make([]bool, width*width)
 	for y := range code.Matrix.Height() {
 		for x := range code.Matrix.Width() {
