@@ -320,7 +320,13 @@ func encodeOptimized(payload []byte, options Options, quietZone int, maskSet boo
 		}
 		version = options.Version
 	}
-	code, mask, _ := encodeSegments(segments, version, level, options.Mask, maskSet)
+	// Split fits the segments to the minimum version's size class. A forced
+	// larger version can use a wider size class whose character counts no
+	// longer fit, so encoding at the forced version can still fail.
+	code, mask, err := encodeSegments(segments, version, level, options.Mask, maskSet)
+	if err != nil {
+		return Symbol{}, fmt.Errorf("%w: %w", ErrInvalidInput, err)
+	}
 	matrix := logicalCodingMatrix(code, quietZone)
 	logical, _ := barcode.NewSymbol(barcode.SymbolOptions{
 		Format: barcode.QRCode, Payload: payload, Matrix: matrix,
@@ -573,7 +579,7 @@ func encodeECI(assignment int) (string, error) {
 }
 
 func logicalCodingMatrix(source *unixcoding.Code, quietZone int) barcode.Matrix {
-	width := source.Size + 2*quietZone
+	width := source.Size + 2*quietZone //nolint:nilaway // EncodeStructured passes parts that SplitMulti fitted to that exact version; the other callers check the encodeSegments error.
 	modules := make([]bool, width*width)
 	for y := range source.Size {
 		for x := range source.Size {

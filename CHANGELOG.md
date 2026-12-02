@@ -3,6 +3,19 @@
 All notable changes are documented here. The project follows semantic
 versioning.
 
+## Unreleased
+
+### Fixed
+
+- `qr.Encode` panicked instead of returning an error when `Options.Version`
+  forced a larger version whose size class no longer fit the automatically
+  split segments. It now returns an error wrapping `ErrInvalidInput`.
+
+### Changed
+
+- Copy decoded 2D metadata through a fixed key list instead of a map
+  literal for the Golib lint floor. Decoded results are unchanged.
+
 ## 2.0.4 - 2026-10-22
 
 ### Changed

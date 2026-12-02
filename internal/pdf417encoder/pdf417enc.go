@@ -668,7 +668,7 @@ func encodeMacro(macro *Macro) (string, error) {
 		if err != nil || codeword < 0 || codeword > 899 {
 			return "", errors.New("invalid Macro PDF417 file ID")
 		}
-		result.WriteRune(rune(codeword)) //nolint:gosec // File ID codewords are bounded to 0 through 899.
+		result.WriteRune(rune(codeword))
 	}
 	if err := appendMacroText(&result, 0, macro.FileName); err != nil {
 		return "", err

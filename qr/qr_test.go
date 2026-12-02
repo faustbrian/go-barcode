@@ -476,3 +476,15 @@ func TestEncodeStructuredAcceptsMaximumPayloadBoundary(t *testing.T) {
 		t.Fatalf("joined payload length = %d, want %d", len(joined), len(payload))
 	}
 }
+
+func TestEncodeRejectsForcedVersionTooSmallForSplitSegments(t *testing.T) {
+	t.Parallel()
+
+	// The automatic split fits a smaller version; forcing version 10 moves to
+	// the next size class, whose wider character counts no longer fit.
+	payload := "a" + strings.Repeat("123456a", 34)
+	symbol, err := qr.Encode([]byte(payload), qr.Options{Version: 10, ErrorCorrection: qr.Low})
+	if !errors.Is(err, qr.ErrInvalidInput) {
+		t.Fatalf("Encode(forced version 10) = %v, %v; want ErrInvalidInput", symbol, err)
+	}
+}

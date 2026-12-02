@@ -188,8 +188,6 @@ func getLatchSequence(from, to int) []modeSwitch {
 // highLevelEncode encodes data bytes into a BitArray using the Aztec
 // high-level encoding scheme. It uses a greedy strategy starting in UPPER
 // mode.
-//
-//nolint:gosec // Every table code is bounded by its corresponding bit width.
 func highLevelEncode(data []byte, gs1 bool, eci int) (*bitutil.BitArray, error) {
 	if len(data) == 0 {
 		return nil, fmt.Errorf("aztec: empty input")

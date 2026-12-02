@@ -342,12 +342,16 @@ func TestOrientationChecksumAndFormatMappings(t *testing.T) {
 			t.Fatalf("qrOrientation(%v) = %d, want %d", test.points, got, test.want)
 		}
 	}
-	for format, want := range map[barcode.Format]barcode.ChecksumStatus{
-		barcode.QRCode:            barcode.ChecksumNotApplicable,
-		barcode.Code39:            barcode.ChecksumUnknown,
-		barcode.Code128:           barcode.ChecksumValid,
-		barcode.Format("unknown"): barcode.ChecksumValid,
+	for _, test := range []struct {
+		format barcode.Format
+		want   barcode.ChecksumStatus
+	}{
+		{barcode.QRCode, barcode.ChecksumNotApplicable},
+		{barcode.Code39, barcode.ChecksumUnknown},
+		{barcode.Code128, barcode.ChecksumValid},
+		{barcode.Format("unknown"), barcode.ChecksumValid},
 	} {
+		format, want := test.format, test.want
 		if got := checksumStatus(format); got != want {
 			t.Fatalf("checksumStatus(%q) = %v, want %v", format, got, want)
 		}
