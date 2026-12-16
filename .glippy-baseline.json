@@ -1,0 +1,33 @@
+{
+  "schema_version": 2,
+  "entries": [
+    {
+      "rule_id": "redundant-bool-comparison",
+      "path": "code128/code128_test.go",
+      "message_key": "omit-comparison",
+      "source_fingerprint": "b06f35ae754bde6d8fea391edb854728e0bb71183cada85279e0f308269bd25b",
+      "count": 1
+    },
+    {
+      "rule_id": "nil-flow",
+      "path": "internal/aztecencoder/encoder_test.go",
+      "message_key": "nil-field-access",
+      "source_fingerprint": "3f2bde47abc2fdbf769b7fc3388c9618f698abff85308f1247118a35c19f19a5",
+      "count": 1
+    },
+    {
+      "rule_id": "nil-flow",
+      "path": "qr/qr.go",
+      "message_key": "nil-field-access",
+      "source_fingerprint": "0c34a82edb330ac37c6989837e5a3eeb2e358f533bf25217e61512d1bf6434ec",
+      "count": 1
+    },
+    {
+      "rule_id": "nil-flow",
+      "path": "qr/qr.go",
+      "message_key": "nil-field-access",
+      "source_fingerprint": "d197a8ad91c23d1ada5ef516ac627a7497830d03524a0cab9d7b18c636dd84d2",
+      "count": 1
+    }
+  ]
+}
