@@ -9,6 +9,13 @@
       "count": 1
     },
     {
+      "rule_id": "lifecycle/no-process-control",
+      "path": "internal/aztecencoder/encoder.go",
+      "message_key": "noprocesscontrol",
+      "source_fingerprint": "41967b01ee58eb345bcd2a3c4ad65b1561393f816da7fc50c4cc9c35e887d7d6",
+      "count": 1
+    },
+    {
       "rule_id": "nil-flow",
       "path": "internal/aztecencoder/encoder_test.go",
       "message_key": "nil-field-access",
