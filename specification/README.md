@@ -34,7 +34,7 @@ Material interpretations and package-owned policy are recorded in
 
 `render-fixtures.tsv` inventories deterministic logical, PNG, and SVG goldens
 for every implemented format. The checked-in files in `render-fixtures/` are
-canonical software rendering fixtures. `make -f verification/package.mk docs`
+canonical software rendering fixtures. `scripts/check-docs.sh`
 verifies their hashes.
 
 For Code 93, ANSI's 2006 catalogue and withdrawal notice identify

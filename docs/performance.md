@@ -13,13 +13,13 @@ QR and Code 128 encoding, QR image and encoded-stream decoding, raster
 rendering, no-symbol detection, and malformed encoded-image rejection. They
 report allocations, and selected byte-oriented cases report processed bytes.
 
-Run the repository-owned benchmark gate:
+Run the repository-owned benchmarks:
 
 ```sh
-make -f verification/package.mk benchmark
+scripts/check-benchmarks.sh
 ```
 
-The gate also records peak resident memory for a representative bounded QR
+The script also records peak resident memory for a representative bounded QR
 decode. Treat the output as comparable evidence for its exact environment, not
 as a universal throughput guarantee. [Software interoperability](interoperability.md)
 is a separate correctness boundary; a faster result does not establish that a
