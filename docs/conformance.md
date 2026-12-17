@@ -16,7 +16,7 @@ independent implementation revisions. The
 [evidence](../specification/evidence.tsv) matrices map every supported format
 requirement to executable evidence.
 
-`make -f verification/package.mk conformance` validates those inventories,
+`scripts/check-conformance.sh` validates those inventories,
 the stable decision set, deterministic render fixtures, control and boundary
 behavior, and reciprocal
 independent reader and writer interoperability. Restricted ISO and AIM texts

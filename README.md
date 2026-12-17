@@ -161,23 +161,8 @@ and physical device certification are outside this library's scope.
 - [Contribution guide](CONTRIBUTING.md)
 - [License](LICENSE)
 
-See the versioned [Golib ecosystem index](https://github.com/faustbrian/go-library-tools/blob/v1.7.2/docs/ecosystem/README.md)
-and [Domain utilities family guidance](https://github.com/faustbrian/go-library-tools/blob/v1.7.2/docs/ecosystem/design-language.md#package-families-and-selection)
-for the shared design language this module follows.
-
-Use ordinary Go tests and a focused two-second active fuzz command from
-[CONTRIBUTING.md](CONTRIBUTING.md#verification). `make check` and `make ci`
-use bounded local assurance with the public verifier and the named concurrent
-encode/render/decode assertion. Base-free Make checks run deterministic fuzz
-seeds/corpora; changed-source CI selects active smoke. `make ci` checks the
-specification register offline; `make check-full` retains full assurance and
-explicit online authoritative-source validation.
-Ordinary hosted pull requests run the bounded local contract (tests, lint,
-documentation, and API compatibility) plus repository checks and CodeQL.
-The selected race, fuzz, mutation, security, and conformance gates remain
-available for material risks and the full release rehearsal. Missing focused
-regression or conformance evidence, or an unsupported advertised control,
-remains a release blocker.
-
-Use `make cohesion` to validate the module's ecosystem classification,
-documentation links, and package-selection metadata locally.
+Run `scripts/check.sh` for the same checks CI runs, and a focused two-second
+active fuzz command from [CONTRIBUTING.md](CONTRIBUTING.md#verification). CI
+also runs the dependency, documentation and conformance scripts and a short
+fuzz smoke for each fuzz target. Missing focused regression or conformance
+evidence, or an unsupported advertised control, remains a release blocker.
