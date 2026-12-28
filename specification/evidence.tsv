@@ -20,3 +20,4 @@ AZTEC-DATA	aztec tests and imagedecode independent tests	logical and reciprocal 
 AZTEC-CONTROLS	aztec tests and imagedecode control tests	control decode	passing	repository tests
 RENDER	render fixture tests	per-format logical PNG SVG golden checksums	passing	repository tests and checked-in rendering artifacts
 DECODE	imagedecode tests and fuzz target	limits hostile images metadata cancellation and dependency panic containment	passing	repository tests
+S10-DIGIT	s10/checkdigit_test.go	UPU example and numeric boundaries	passing	UPU S10-12 section 5.4 and repository tests

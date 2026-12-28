@@ -77,6 +77,12 @@
       "source": "https://ref.gs1.org/standards/genspecs/26.0.0/",
       "change_notices": "https://ref.gs1.org/standards/genspecs/gscn/",
       "status": "implementation target"
+    },
+    {
+      "id": "upu-s10-12",
+      "release": "UPU S10-12",
+      "source": "https://www.upu.int/UPU/media/upu/files/postalSolutions/programmesAndServices/standards/S10-12.pdf",
+      "status": "check digit only"
     }
   ],
   "artifacts": [
