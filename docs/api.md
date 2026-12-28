@@ -8,6 +8,14 @@ The `barcode` package owns typed format identifiers, immutable `Matrix` and
 capability registry. Constructors copy caller slices; getters return defensive
 copies where a slice could otherwise alias internal state.
 
+For a postal item, pass the eight serial digits to
+`s10.CalculateCheckDigit`, keeping any leading zeroes. For example,
+`s10.CalculateCheckDigit("47312482")` returns the ASCII byte `'9'` and no
+error. The serial `00000008` returns `'0'`, not a zero byte. Invalid input
+returns a zero byte and `s10.ErrInvalidSerial`. The caller owns allocation,
+the service indicator and the country code. This calculation does not
+validate a complete identifier. See [UPU S10-12, section 5.4](https://www.upu.int/UPU/media/upu/files/postalSolutions/programmesAndServices/standards/S10-12.pdf).
+
 Each encoder has a focused package and typed options:
 
 - `qr`: mode, version, mask, ECI, FNC1, structured append, correction, and

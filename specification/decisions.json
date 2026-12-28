@@ -825,6 +825,57 @@
       ],
       "upstream_status": "Governing standards include physical and production requirements that this package deliberately does not claim to certify.",
       "reconsider_when": "A separately scoped adapter defines hardware ownership and evidence without expanding the core package's trust boundary."
+    },
+    {
+      "id": "BARCODE-DEC-017",
+      "title": "Postal check digits use the eight-digit serial alone",
+      "status": "resolved",
+      "owner": "`barcode` maintainers",
+      "classification": "interoperability policy",
+      "decision_scope": "application-policy",
+      "specification": "UPU S10 postal item identifier",
+      "version": "UPU S10-12",
+      "source_authority": "upu-s10-12",
+      "section": "5.4 Check digit",
+      "requirement_strength": "not specified",
+      "issue": "S10 and GS1 both end a numeric field with a digit, but they use different inputs and arithmetic.",
+      "interpretations": [
+        "Take the eight serial digits, including leading zeroes.",
+        "Extract digits from a full identifier or parse an integer."
+      ],
+      "peer_behavior": "The UPU example separates the serial number from the service indicator and country code.",
+      "selected_behavior": "Accept exactly eight ASCII digits and return one ASCII check digit. Reject all other inputs.",
+      "rationale": "An integer loses leading zeroes. A complete identifier also needs issuer and service rules outside the calculation.",
+      "security_consequences": "The error omits the input. A check digit does not authenticate a shipment.",
+      "resource_consequences": "Check the byte length first, then examine at most eight bytes.",
+      "compatibility_consequences": "The new package does not change GS1 calculations or the barcode format registry.",
+      "wire_consequences": "A result of 10 maps to 0 and a result of 11 maps to 5. The return value is the digit character, not its numeric value.",
+      "executable_evidence": [
+        "TestSerialCheckDigit",
+        "TestRejectMalformedSerial"
+      ],
+      "fixture_evidence": [
+        "s10/checkdigit_test.go"
+      ],
+      "fuzz_evidence": [
+        "FuzzSerialCheckDigit"
+      ],
+      "interoperability_evidence": [
+
+      ],
+      "differential_evidence": [
+
+      ],
+      "public_apis": [
+        "s10.CalculateCheckDigit",
+        "s10.ErrInvalidSerial"
+      ],
+      "documentation": [
+        "docs/api.md",
+        "docs/specification-decisions.md"
+      ],
+      "upstream_status": "UPU S10-12 defines the calculation and provides an example. The API boundary is a module choice.",
+      "reconsider_when": "UPU revises the calculation or a separate use case requires a full identifier parser."
     }
   ]
 }

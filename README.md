@@ -85,6 +85,7 @@ side effects triggered by decoded content.
 - `datamatrix`, `pdf417`, and `aztec` provide bounded two-dimensional format
   controls and encoding.
 - `gs1` parses and validates bounded GS1 element strings and check digits.
+- `s10` calculates a postal check digit from an eight-digit UPU S10 serial.
 - `render` derives `image.Image`, PNG, or SVG output from logical symbols.
 - `imagedecode` performs caller-bounded software image detection and decoding.
 - `specification` exposes the embedded standards catalogue and conformance

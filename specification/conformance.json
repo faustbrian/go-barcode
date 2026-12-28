@@ -488,6 +488,34 @@
       "public_behavior": [
         "barcode.DecodeResult"
       ]
+    },
+    {
+      "id": "BARCODE-DEC-017",
+      "authoritative_sources": [
+        "upu-s10-12"
+      ],
+      "executable_evidence": [
+        "TestSerialCheckDigit",
+        "TestRejectMalformedSerial"
+      ],
+      "fixtures": [
+        "s10/checkdigit_test.go"
+      ],
+      "fuzz": [
+        "FuzzSerialCheckDigit"
+      ],
+      "interoperability_evidence": [
+
+      ],
+      "interoperability_classification": "not assessed",
+      "differential_evidence": [
+
+      ],
+      "differential_classification": "not assessed",
+      "public_behavior": [
+        "s10.CalculateCheckDigit",
+        "s10.ErrInvalidSerial"
+      ]
     }
   ]
 }

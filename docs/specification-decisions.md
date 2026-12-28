@@ -493,6 +493,36 @@ Structured contract:
 - `not specified`
 - `docs/specification-decisions.md`
 
+## BARCODE-DEC-017: Postal check digits use the eight-digit serial alone
+
+| Field | Decision |
+| --- | --- |
+| Status and owner | `resolved`; `barcode` maintainers |
+| Source | [UPU S10-12, §5.4](https://www.upu.int/UPU/media/upu/files/postalSolutions/programmesAndServices/standards/S10-12.pdf) |
+| Classification | Interoperability policy |
+| Issue | S10 and GS1 both end a numeric field with a digit, but they use different inputs and arithmetic. |
+| Credible interpretations | Take the eight serial digits, including leading zeroes.; Extract digits from a full identifier or parse an integer. |
+| Known peer behavior | The UPU example separates the serial number from the service indicator and country code. |
+| Selected behavior | Accept exactly eight ASCII digits and return one ASCII check digit. Reject all other inputs. An integer loses leading zeroes. A complete identifier also needs issuer and service rules outside the calculation. |
+| Security and resource consequences | The error omits the input. A check digit does not authenticate a shipment. Check the byte length first, then examine at most eight bytes. |
+| Compatibility and wire consequences | The new package does not change GS1 calculations or the barcode format registry. A result of 10 maps to 0 and a result of 11 maps to 5. The return value is the digit character, not its numeric value. |
+| Executable evidence | `TestSerialCheckDigit`, `TestRejectMalformedSerial`, `FuzzSerialCheckDigit` |
+| Public surface | `s10.CalculateCheckDigit`, `s10.ErrInvalidSerial` |
+| Upstream record | UPU S10-12 defines the calculation and provides an example. The API boundary is a module choice. |
+| Reconsider when | UPU revises the calculation or a separate use case requires a full identifier parser. |
+Structured contract:
+
+- `interoperability policy`
+- `application-policy`
+- `UPU S10 postal item identifier`
+- `UPU S10-12`
+- `upu-s10-12`
+- `https://www.upu.int/UPU/media/upu/files/postalSolutions/programmesAndServices/standards/S10-12.pdf`
+- `5.4 Check digit`
+- `not specified`
+- `docs/api.md`
+- `docs/specification-decisions.md`
+
 ## Unresolved decisions
 
 None for the currently claimed software profiles. ISO/IEC 15420:2025 and

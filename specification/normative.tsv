@@ -20,3 +20,4 @@ AZTEC-DATA	aztec	ISO/IEC 24778	2008 edition 1	compact and full layers bit stuffi
 AZTEC-CONTROLS	aztec	ISO/IEC 24778	2008 edition 1	GS1 FNC1 and ECI controls	metadata only
 RENDER	all	ISO/IEC symbology specifications	pinned editions	logical modules quiet zones integer scaling PNG and SVG	metadata only
 DECODE	all	ISO/IEC symbology specifications	pinned editions	checksum correction orientation metadata and bounded image decoding	metadata only
+S10-DIGIT	s10	UPU S10	edition 12	serial check digit including the two exceptional results	metadata only

@@ -5,6 +5,11 @@ versioning.
 
 ## Unreleased
 
+### Added
+
+- Calculate a UPU S10 check digit from an eight-digit serial with
+  `s10.CalculateCheckDigit`. See [BARCODE-DEC-017](docs/specification-decisions.md).
+
 ### Changed
 
 - Run CI with this repository's own `scripts/check.sh` and standard tools

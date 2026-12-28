@@ -101,3 +101,4 @@ executable evidence below.
 | BARCODE-DEC-014 | `TestDecodeReportsRotationAndPayloadLimits`, `TestOrientationChecksumAndFormatMappings`, `TestInvalidInputErrorsAreClassifiedAndPayloadRedacted`, `TestDecodeRejectsUnsupportedFormatsAndCandidateLimits` |
 | BARCODE-DEC-015 | `TestDecodeIndependentWriters`, `TestSymbolsDecodeWithIndependentReaders`, `TestEncodeMatchesPinnedZXingImplementation`, `TestEncoderMatchesPinnedZXingImplementation` |
 | BARCODE-DEC-016 | `TestCapabilitiesReflectSoftwareScope`, `TestDecodeResultValidatesMetadataAndReturnsDefensiveValues`, `TestInvalidInputErrorsAreClassifiedAndPayloadRedacted` |
+| BARCODE-DEC-017 | `TestSerialCheckDigit`, `TestRejectMalformedSerial`, `FuzzSerialCheckDigit` |

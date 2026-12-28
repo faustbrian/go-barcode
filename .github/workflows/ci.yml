@@ -38,6 +38,7 @@ jobs:
           go test -run='^$' -fuzz='^FuzzEncodeOptions$' -fuzztime=2s -timeout=2m ./qr
           go test -run='^$' -fuzz='^FuzzParseElementStrings$' -fuzztime=2s -timeout=2m ./gs1
           go test -run='^$' -fuzz='^FuzzCheckDigits$' -fuzztime=2s -timeout=2m ./gs1
+          go test -run='^$' -fuzz='^FuzzSerialCheckDigit$' -fuzztime=2s -timeout=2m ./s10
           go test -run='^$' -fuzz='^FuzzPayloadEncoders$' -fuzztime=2s -timeout=2m .
           go test -run='^$' -fuzz='^FuzzDecodeBoundedImages$' -fuzztime=2s -timeout=2m ./imagedecode
           go test -run='^$' -fuzz='^FuzzRenderLogicalMatrices$' -fuzztime=2s -timeout=2m ./render

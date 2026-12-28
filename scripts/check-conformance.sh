@@ -10,13 +10,13 @@ manifest="${root}/specification/manifest.json"
 	exit 1
 }
 
-[[ "$(grep -Ec '^## BARCODE-DEC-[0-9]{3}:' "${register}")" -eq 16 ]] || {
-	printf 'barcode decision register must contain 16 decisions\n' >&2
+[[ "$(grep -Ec '^## BARCODE-DEC-[0-9]{3}:' "${register}")" -eq 17 ]] || {
+	printf 'barcode decision register must contain 17 decisions\n' >&2
 	exit 1
 }
 
 cd "${root}"
 ./scripts/check-docs.sh
 GOWORK=off go test ./... -run \
-	'^(TestManifestProvenanceIsWellFormed|TestCapabilityMetadataIdentifiesExactGoverningEditions|TestCapabilitiesReflectSoftwareScope|TestEncodeHonorsMaskECIAndGS1Controls|TestEncodeGS1AcceptsValidatedStructuredElements|TestEncodeSupportsStructuredAppendBoundaries|TestEncodeSupportsECIAndMacroControlBlocks|TestEncodeSupportsAutomaticAndForcedLayers|TestDecodeEnforcesBoundsBeforeImageAllocation|TestDecodeQRDocumentedImageDegradationThresholds|TestInvalidInputErrorsAreClassifiedAndPayloadRedacted|TestDecodeIndependentWriters|TestSymbolsDecodeWithIndependentReaders|TestRenderFixtureGoldensCoverEveryFormat)$' \
+	'^(TestSerialCheckDigit|TestRejectMalformedSerial|TestManifestProvenanceIsWellFormed|TestCapabilityMetadataIdentifiesExactGoverningEditions|TestCapabilitiesReflectSoftwareScope|TestEncodeHonorsMaskECIAndGS1Controls|TestEncodeGS1AcceptsValidatedStructuredElements|TestEncodeSupportsStructuredAppendBoundaries|TestEncodeSupportsECIAndMacroControlBlocks|TestEncodeSupportsAutomaticAndForcedLayers|TestDecodeEnforcesBoundsBeforeImageAllocation|TestDecodeQRDocumentedImageDegradationThresholds|TestInvalidInputErrorsAreClassifiedAndPayloadRedacted|TestDecodeIndependentWriters|TestSymbolsDecodeWithIndependentReaders|TestRenderFixtureGoldensCoverEveryFormat)$' \
 	-count=1

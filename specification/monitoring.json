@@ -171,6 +171,16 @@
       "specifications": [
         "GS1 General Specifications 26.0.0"
       ]
+    },
+    {
+      "id": "upu-s10-12",
+      "kind": "specification",
+      "version": "UPU S10-12",
+      "url": "https://www.upu.int/UPU/media/upu/files/postalSolutions/programmesAndServices/standards/S10-12.pdf",
+      "sha256": "cf44eaca624f7135b9217b1da629482e1d18c7ff93e7d7d217baf8e539679c6b",
+      "specifications": [
+        "UPU S10 postal item identifier"
+      ]
     }
   ]
 }
