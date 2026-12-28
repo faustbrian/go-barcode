@@ -19,8 +19,8 @@ image detection.
 ## Adoption entry points
 
 The root module is `github.com/faustbrian/go-barcode/v2` (stable).
-It requires Go 1.27.0. Pin the published `v2.0.2` root tag
-with `go get github.com/faustbrian/go-barcode/v2@v2.0.2`.
+It requires Go 1.27.0. Pin the `v2.1.0` root tag
+with `go get github.com/faustbrian/go-barcode/v2@v2.1.0`.
 Root subpackages share this module; they need no separate installation.
 
 Start with the [documentation map](docs/index.md) for package selection,

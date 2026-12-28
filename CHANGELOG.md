@@ -5,6 +5,8 @@ versioning.
 
 ## Unreleased
 
+## 2.1.0 - 2026-12-28
+
 ### Added
 
 - Calculate a UPU S10 check digit from an eight-digit serial with
