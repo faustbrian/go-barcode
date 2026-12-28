@@ -78,6 +78,20 @@ or implemented edition. AIM public-review notices and GS1 change notices are
 separate content-pinned change surfaces. No exact restricted clause is claimed
 where the publication was unavailable for review.
 
+### Release notice review, 2026-12-28
+
+[AIM](https://www.aimglobal.org/wp-json/wp/v2/pages/301) lists no open
+public reviews. The [GS1 notice index](https://ref.gs1.org/standards/genspecs/gscn/)
+lists twelve changes for edition 27.0.0. They include changes to application
+identifier associations and the reuse of serial shipping container codes
+(WR 26-163). A caller decides when to reuse a code. Neither allocation nor
+a change of parsing rules belongs in the check digit calculation.
+
+BARCODE-DEC-008 still targets GS1 General Specifications 26.0.0 and the
+same syntax dictionary. BARCODE-DEC-017 uses UPU S10-12, not GS1. This
+review updates the two notice feeds only. It does not change any standard
+edition or renew the review date for the full inventory.
+
 ## Decision bindings
 
 [Specification decisions](../docs/specification-decisions.md) are bound to
